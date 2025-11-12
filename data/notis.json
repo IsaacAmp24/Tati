@@ -1,0 +1,122 @@
+[
+  {
+    "id": 201,
+    "titulo": "Taller de primeros auxilios para fauna silvestre",
+    "detalle": "Aprende a actuar ante emergencias con fauna.",
+    "tipo": "Capacitación",
+    "fecha": "2025-11-22T16:00:00-05:00",
+    "ubicacion": "Auditorio central",
+    "organizador": "Equipo Ambiental",
+    "link": "#"
+  },
+  {
+    "id": 202,
+    "titulo": "Liberación de ave rescatada",
+    "detalle": "Caso exitoso de reinserción en el parque ecológico del campus.",
+    "tipo": "Evento",
+    "fecha": "2025-11-24T10:00:00-05:00",
+    "ubicacion": "Parque ecológico",
+    "organizador": "Voluntariado de Fauna",
+    "link": "#"
+  },
+  {
+    "id": 203,
+    "titulo": "Semana de conservación 2025",
+    "detalle": "Charlas, ferias y caminatas ecológicas.",
+    "tipo": "Campaña",
+    "fecha": "2025-11-25T09:00:00-05:00",
+    "ubicacion": "Plaza central",
+    "organizador": "Comité de Sostenibilidad",
+    "link": "#"
+  },
+  {
+    "id": 204,
+    "titulo": "Alerta: presencia de zorro en estacionamiento norte",
+    "detalle": "Evita acercarte y mantén las rutas despejadas.",
+    "tipo": "Alerta",
+    "fecha": "2025-11-12T06:30:00-05:00",
+    "ubicacion": "Estacionamiento norte",
+    "organizador": "Seguridad",
+    "link": "#"
+  },
+  {
+    "id": 205,
+    "titulo": "Convocatoria: voluntariado de fauna (verano)",
+    "detalle": "Inscríbete para apoyar en educación y monitoreo.",
+    "tipo": "Convocatoria",
+    "fecha": "2025-12-01T12:00:00-05:00",
+    "ubicacion": "Oficina de Asuntos Estudiantiles",
+    "organizador": "Voluntariado de Fauna",
+    "link": "#"
+  },
+  {
+    "id": 206,
+    "titulo": "Charla: convivencia responsable con aves urbanas",
+    "detalle": "Buenas prácticas para evitar colisiones con ventanas.",
+    "tipo": "Charla",
+    "fecha": "2025-11-28T15:00:00-05:00",
+    "ubicacion": "Sala 2 - Biblioteca",
+    "organizador": "Equipo Ambiental",
+    "link": "#"
+  },
+  {
+    "id": 207,
+    "titulo": "Capacitación interna: manejo inicial de reptiles",
+    "detalle": "Procedimientos seguros para primeros auxilios.",
+    "tipo": "Capacitación",
+    "fecha": "2025-12-03T14:00:00-05:00",
+    "ubicacion": "Laboratorio de Biología",
+    "organizador": "Escuela de Ciencias",
+    "link": "#"
+  },
+  {
+    "id": 208,
+    "titulo": "Ruta interpretativa: biodiversidad del campus",
+    "detalle": "Recorrido guiado por puntos de interés ecológico.",
+    "tipo": "Evento",
+    "fecha": "2025-11-30T08:30:00-05:00",
+    "ubicacion": "Punto de encuentro: Puerta 1",
+    "organizador": "Comité de Sostenibilidad",
+    "link": "#"
+  },
+  {
+    "id": 209,
+    "titulo": "Boletín: casos de rescate destacados (oct-nov)",
+    "detalle": "Resumen de atenciones, aprendizajes y estadísticas.",
+    "tipo": "Boletín",
+    "fecha": "2025-11-27T09:00:00-05:00",
+    "ubicacion": "Publicación digital",
+    "organizador": "Equipo Ambiental",
+    "link": "#"
+  },
+  {
+    "id": 210,
+    "titulo": "Recordatorio: manejo de residuos para evitar fauna oportunista",
+    "detalle": "Cierre correcto de contenedores y horarios de recojo.",
+    "tipo": "Recordatorio",
+    "fecha": "2025-11-18T11:00:00-05:00",
+    "ubicacion": "Todo el campus",
+    "organizador": "Servicios Generales",
+    "link": "#"
+  },
+  {
+    "id": 211,
+    "titulo": "Alerta climática leve",
+    "detalle": "Vientos moderados: evitar uso de drones cerca de aves.",
+    "tipo": "Alerta",
+    "fecha": "2025-11-12T12:00:00-05:00",
+    "ubicacion": "Campus",
+    "organizador": "Seguridad",
+    "link": "#"
+  },
+  {
+    "id": 212,
+    "titulo": "Encuesta: percepción de biodiversidad en estudiantes",
+    "detalle": "Ayúdanos a mejorar la gestión de fauna.",
+    "tipo": "Encuesta",
+    "fecha": "2025-11-29T18:00:00-05:00",
+    "ubicacion": "Formulario en línea",
+    "organizador": "Comité de Sostenibilidad",
+    "link": "#"
+  }
+]

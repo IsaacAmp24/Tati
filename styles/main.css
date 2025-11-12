@@ -1,0 +1,36 @@
+/* main.css — ajustes ligeros sobre Tailwind */
+/* ======================================== */
+
+/* Elimina scrollbar horizontal en móviles para el nav scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE y Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Transiciones suaves */
+[x-cloak] {
+  display: none !important;
+}
+
+html, body {
+  scroll-behavior: smooth;
+}
+
+/* Mejor visibilidad de enfoque */
+:focus-visible {
+  outline: 2px solid #059669; /* emerald-600 */
+  outline-offset: 2px;
+}
+
+
+/* Suave fade-in para filas/cards renderizadas */
+.fade-in { opacity: 0; animation: fin 220ms ease-out forwards; }
+@keyframes fin { to { opacity: 1; } }
+
+/* Hover muy sutil en tarjetas */
+.card-hover:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.06); transition: transform .15s ease; }
+
+#file-name { max-width: 100%; display: inline-block; }

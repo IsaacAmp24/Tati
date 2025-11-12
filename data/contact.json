@@ -1,0 +1,20 @@
+[
+  {
+    "id": "emergencias",
+    "nombre": "Emergencias Campus",
+    "telefono": "+51 1 555-0101",
+    "whatsapp": "+51 999 000 111",
+    "horario": "24/7",
+    "protocolos": [
+      "Pedir ubicación precisa.",
+      "Mantener distancia del animal.",
+      "No intentar captura."
+    ]
+  },
+  {
+    "id": "seguridad",
+    "nombre": "Seguridad",
+    "telefono": "+51 1 555-0202",
+    "horario": "24/7"
+  }
+]

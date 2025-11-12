@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#047857" />
+  <title>Rescate Fauna Campus — Demo Visual</title>
+
+  <!-- SEO/OG básicos -->
+  <meta name="description" content="App visual para reportar, registrar y aprender sobre rescate responsable de fauna en campus." />
+  <meta property="og:title" content="Rescate Fauna Campus" />
+  <meta property="og:description" content="Reporte rápido, conexión inmediata, registro, fichas educativas y eventos." />
+  <meta property="og:type" content="website" />
+  <!-- Para prototipo (evita indexar si la subes temporalmente) -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Tailwind CDN (prototipo, sin build). Estilos propios aparte. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+
+<body class="h-full bg-slate-50 text-slate-800 font-sans">
+  <!-- Skip link para accesibilidad -->
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white border rounded px-3 py-2 shadow z-50">
+    Saltar al contenido
+  </a>
+
+  <!-- State UI con Alpine: tabs y modal -->
+  <div id="app" x-data="{ tab:'reporte', showConnect:false }" x-cloak class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <h1 class="text-base sm:text-lg font-semibold flex items-center gap-2">
+          <span aria-hidden="true">🦉</span>
+          <span>Rescate Fauna Campus</span>
+        </h1>
+        <span class="text-xs sm:text-sm text-emerald-100">Demo visual — sin backend</span>
+      </div>
+    </header>
+
+    <!-- Nav (tabs responsivos: scroll horizontal en móvil) -->
+    <nav class="bg-white border-b border-slate-200" aria-label="Secciones de la app">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4">
+        <div role="tablist" aria-orientation="horizontal"
+             class="flex gap-2 py-2 overflow-x-auto no-scrollbar">
+          <button id="tabbtn-reporte"
+                  role="tab"
+                  :aria-selected="tab==='reporte'"
+                  :tabindex="tab==='reporte' ? 0 : -1"
+                  aria-controls="panel-reporte"
+                  @click="tab='reporte'"
+                  class="px-3 py-2 text-sm rounded-md border border-slate-300 whitespace-nowrap"
+                  :class="tab==='reporte' ? 'bg-emerald-600 text-white' : 'bg-white'">
+            1) Reporte rápido
+          </button>
+
+          <button id="tabbtn-conexion"
+                  role="tab"
+                  :aria-selected="tab==='conexion'"
+                  :tabindex="tab==='conexion' ? 0 : -1"
+                  aria-controls="panel-conexion"
+                  @click="tab='conexion'"
+                  class="px-3 py-2 text-sm rounded-md border border-slate-300 whitespace-nowrap"
+                  :class="tab==='conexion' ? 'bg-emerald-600 text-white' : 'bg-white'">
+            2) Conexión inmediata
+          </button>
+
+          <button id="tabbtn-registro"
+                  role="tab"
+                  :aria-selected="tab==='registro'"
+                  :tabindex="tab==='registro' ? 0 : -1"
+                  aria-controls="panel-registro"
+                  @click="tab='registro'"
+                  class="px-3 py-2 text-sm rounded-md border border-slate-300 whitespace-nowrap"
+                  :class="tab==='registro' ? 'bg-emerald-600 text-white' : 'bg-white'">
+            3) Registro de casos
+          </button>
+
+          <button id="tabbtn-educacion"
+                  role="tab"
+                  :aria-selected="tab==='educacion'"
+                  :tabindex="tab==='educacion' ? 0 : -1"
+                  aria-controls="panel-educacion"
+                  @click="tab='educacion'"
+                  class="px-3 py-2 text-sm rounded-md border border-slate-300 whitespace-nowrap"
+                  :class="tab==='educacion' ? 'bg-emerald-600 text-white' : 'bg-white'">
+            4) Sección educativa
+          </button>
+
+          <button id="tabbtn-notis"
+                  role="tab"
+                  :aria-selected="tab==='notis'"
+                  :tabindex="tab==='notis' ? 0 : -1"
+                  aria-controls="panel-notis"
+                  @click="tab='notis'"
+                  class="px-3 py-2 text-sm rounded-md border border-slate-300 whitespace-nowrap"
+                  :class="tab==='notis' ? 'bg-emerald-600 text-white' : 'bg-white'">
+            5) Notificaciones/Eventos
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenido -->
+    <main id="contenido" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+      <!-- 1) Reporte rápido -->
+      <section id="panel-reporte"
+               role="tabpanel" aria-labelledby="tabbtn-reporte"
+               x-show="tab==='reporte'" x-transition
+               class="space-y-4">
+        <header>
+          <h2 class="text-xl font-semibold">Reporte rápido</h2>
+          <p class="text-sm text-slate-600">Envía ubicación, foto y descripción. Mantén distancia del animal.</p>
+        </header>
+
+        <!-- Contenedor responsive: formulario + guía -->
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Form (versión mejorada) -->
+          <form id="form-reporte"
+                class="md:col-span-2 bg-white rounded-2xl shadow border border-slate-200 p-5 space-y-5"
+                @submit.prevent novalidate>
+            <!-- Encabezado del bloque -->
+            <div class="flex items-baseline justify-between">
+              <h3 class="text-base font-medium text-slate-900">Datos del reporte</h3>
+              <p class="text-xs text-slate-500">Campos marcados con <span class="text-rose-600">*</span> son obligatorios</p>
+            </div>
+
+            <!-- Descripción -->
+            <div>
+              <label for="desc" class="block text-sm font-medium text-slate-700">
+                Descripción del avistamiento <span class="text-rose-600">*</span>
+              </label>
+              <p class="text-xs text-slate-500">Especie (si la conoces), estado, punto de referencia.</p>
+
+              <textarea id="desc" name="desc" rows="5" required maxlength="500"
+                        class="mt-1 w-full rounded-md border focus:ring-2
+                               bg-white text-slate-900 border-slate-300
+                               focus:border-emerald-600 focus:ring-emerald-600
+                               dark:bg-slate-900 dark:text-slate-100 dark:border-slate-600"
+                        placeholder="Ej.: Zarigüeya cerca de Puerta 3, parece desorientada."></textarea>
+
+              <p id="desc-help" class="mt-1 text-xs text-slate-500">Máx. 500 caracteres. Evita acercarte.</p>
+            </div>
+
+            <!-- Grid: adjuntos + ubicación -->
+            <div class="grid gap-5 sm:grid-cols-2">
+              <!-- Adjuntar foto -->
+              <div>
+                <label for="foto" class="block text-sm font-medium text-slate-700">Foto (opcional)</label>
+                <div class="mt-1 flex items-center gap-3">
+                  <input id="foto" name="foto" type="file" accept="image/*"
+                         class="block w-full text-sm
+                                file:mr-4 file:rounded-md file:border-0
+                                file:bg-emerald-50 file:px-3 file:py-2 file:text-emerald-700
+                                hover:file:bg-emerald-100
+                                bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100" />
+                </div>
+                <p id="file-name" class="mt-1 text-xs text-slate-500 truncate">Ningún archivo seleccionado</p>
+              </div>
+
+              <!-- Ubicación -->
+              <div>
+                <label class="block text-sm font-medium text-slate-700">Ubicación GPS</label>
+                <div class="mt-1 flex flex-wrap items-center gap-3">
+                  <button id="btn-gps" type="button"
+                          class="px-3 py-2 rounded-md bg-slate-100 hover:bg-slate-200
+                                 border border-slate-300 text-sm">
+                    Usar GPS (demo)
+                  </button>
+
+                  <span id="gps-status" class="text-xs text-slate-500">Ubicación no capturada.</span>
+
+                  <span id="gps-preview" class="hidden text-xs text-slate-600">
+                    · <a id="gps-link" href="#" target="_blank" rel="noopener" class="underline">Ver en mapa</a>
+                  </span>
+                </div>
+                <p class="mt-1 text-xs text-slate-500">No te acerques al animal para capturar la ubicación.</p>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="btn-enviar" type="submit"
+                      class="px-4 py-2 rounded-md bg-emerald-700 text-white
+                             hover:bg-emerald-800 focus:outline-none
+                             focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
+                Enviar reporte (demo)
+              </button>
+              <span class="text-xs text-slate-500">
+                No se envía a servidor. Solo muestra confirmación y abre conexión.
+              </span>
+            </div>
+          </form>
+
+          <!-- Guía -->
+          <aside class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4">
+            <h3 class="font-medium">Guía rápida</h3>
+            <ul class="mt-2 list-disc list-inside text-sm space-y-1">
+              <li>No toques ni intentes capturar al animal.</li>
+              <li>Mantén a personas y mascotas alejadas.</li>
+              <li>Observa a distancia y espera instrucciones.</li>
+            </ul>
+            <hr class="my-4 border-emerald-200" />
+            <p class="text-xs text-emerald-900">Si está herido, evita moverlo. La manipulación inadecuada puede dañarlo.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2) Conexión inmediata -->
+      <section id="panel-conexion"
+               role="tabpanel" aria-labelledby="tabbtn-conexion"
+               x-show="tab==='conexion'" x-transition
+               class="space-y-4">
+        <header>
+          <h2 class="text-xl font-semibold">Conexión inmediata</h2>
+          <p class="text-sm text-slate-600">Accesos rápidos al equipo ambiental tras un reporte.</p>
+        </header>
+
+        <div class="flex gap-2">
+          <button type="button"
+                  class="px-3 py-2 rounded-md bg-emerald-700 text-white hover:bg-emerald-800"
+                  @click="showConnect=true">
+            Abrir panel de conexión
+          </button>
+          <button type="button"
+                  class="px-3 py-2 rounded-md bg-slate-200 hover:bg-slate-300"
+                  @click="showConnect=false">
+            Cerrar panel
+          </button>
+        </div>
+
+        <!-- Modal accesible -->
+        <div x-show="showConnect" x-transition.opacity
+             @keydown.escape.window="showConnect=false"
+             role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc"
+             class="fixed inset-0 z-40 flex items-center justify-center">
+          <div class="absolute inset-0 bg-black/40" @click="showConnect=false"></div>
+          <div class="relative z-50 w-full max-w-md mx-4 rounded-2xl bg-white shadow-lg border border-slate-200 p-4">
+            <div class="flex items-start justify-between gap-4">
+              <h3 id="dlg-title" class="text-lg font-semibold">Contacto de emergencia</h3>
+              <button @click="showConnect=false" class="p-2 rounded-md hover:bg-slate-100" aria-label="Cerrar">✕</button>
+            </div>
+            <p id="dlg-desc" class="mt-1 text-sm text-slate-600">
+              Usa el canal más conveniente. Mantén distancia del animal.
+            </p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <a href="#" class="block text-center px-4 py-3 rounded-md bg-red-600 text-white hover:bg-red-700">Llamar</a>
+              <a href="#" class="block text-center px-4 py-3 rounded-md bg-green-600 text-white hover:bg-green-700">WhatsApp</a>
+              <a href="#" class="block text-center px-4 py-3 rounded-md bg-sky-600 text-white hover:bg-sky-700">Chat interno</a>
+              <a href="#" class="block text-center px-4 py-3 rounded-md bg-amber-600 text-white hover:bg-amber-700">Seguridad</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow border border-slate-200 p-4">
+          <h3 class="font-medium">Flujo en producción (referencia)</h3>
+          <ol class="list-decimal list-inside text-sm text-slate-700 mt-2 space-y-1">
+            <li>El envío del reporte abre este panel.</li>
+            <li>Se registra el canal elegido (teléfono/WA/chat).</li>
+            <li>Se muestran instrucciones según especie/urgencia.</li>
+          </ol>
+        </div>
+      </section>
+
+     <!-- 3) Registro de casos -->
+<section id="panel-registro"
+         role="tabpanel" aria-labelledby="tabbtn-registro"
+         x-show="tab==='registro'" x-transition
+         class="space-y-4">
+  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-xl font-semibold">Registro de casos</h2>
+      <p class="text-sm text-slate-600">Historial con estados de atención y rescate.</p>
+    </div>
+    <p id="cases-summary" class="text-xs text-slate-500" aria-live="polite"></p>
+  </header>
+
+  <!-- Controles -->
+  <div class="bg-white rounded-2xl shadow border border-slate-200 p-4">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <label for="search" class="block text-xs font-medium text-slate-600">Buscar</label>
+        <input id="search" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+               placeholder="Especie o ubicación…">
+      </div>
+
+      <div>
+        <label for="f-estado" class="block text-xs font-medium text-slate-600">Estado</label>
+        <select id="f-estado" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+          <option value="">Todos</option>
+          <option>En atención</option>
+          <option>Rescatado</option>
+          <option>Liberado</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-600">Desde (fecha)</label>
+        <input id="f-desde" type="date"
+               class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-600">Hasta (fecha)</label>
+        <input id="f-hasta" type="date"
+               class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button id="sort-fecha"
+              class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+        Ordenar por fecha ↓
+      </button>
+      <button id="clear-filtros"
+              class="px-3 py-2 rounded-md bg-emerald-700 text-white text-sm hover:bg-emerald-800">
+        Limpiar filtros
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <caption class="sr-only">Casos reportados</caption>
+      <thead class="bg-slate-100 text-slate-700">
+        <tr>
+          <th scope="col" class="text-left p-3 font-medium">Fecha</th>
+          <th scope="col" class="text-left p-3 font-medium">Especie</th>
+          <th scope="col" class="text-left p-3 font-medium">Ubicación</th>
+          <th scope="col" class="text-left p-3 font-medium">Estado</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-casos">
+        <!-- filas renderizadas por JS -->
+      </tbody>
+    </table>
+
+    <!-- Empty state -->
+    <div id="cases-empty" class="hidden p-6 text-center text-slate-500 text-sm">
+      No hay resultados con los filtros aplicados.
+    </div>
+  </div>
+
+  <!-- Skeleton loader (responsive) -->
+  <div id="skeleton-casos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+  </div>
+
+  <!-- Paginación -->
+  <div class="flex items-center justify-between gap-3">
+    <p id="page-info" class="text-xs text-slate-500"></p>
+    <div class="flex items-center gap-2">
+      <button id="page-prev" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+        Anterior
+      </button>
+      <button id="page-next" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+        Siguiente
+      </button>
+    </div>
+  </div>
+</section>
+
+
+      <!-- 4) Sección educativa -->
+      <section id="panel-educacion"
+               role="tabpanel" aria-labelledby="tabbtn-educacion"
+               x-show="tab==='educacion'" x-transition
+               class="space-y-4">
+        <header>
+          <h2 class="text-xl font-semibold">Sección educativa</h2>
+          <p class="text-sm text-slate-600">Fichas de especies frecuentes y consejos de manejo responsable.</p>
+        </header>
+        
+        <div id="grid-especies" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- tarjetas renderizadas por JS -->
+        </div>
+
+        <!-- Skeleton loader -->
+        <div id="skeleton-especies" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="aspect-[16/9] rounded bg-slate-200 animate-pulse"></div>
+          <div class="aspect-[16/9] rounded bg-slate-200 animate-pulse"></div>
+          <div class="aspect-[16/9] rounded bg-slate-200 animate-pulse"></div>
+        </div>
+      </section>
+
+      <!-- 5) Notificaciones / Eventos -->
+      <section id="panel-notis"
+               role="tabpanel" aria-labelledby="tabbtn-notis"
+               x-show="tab==='notis'" x-transition
+               class="space-y-4">
+        <header>
+          <h2 class="text-xl font-semibold">Notificaciones y eventos</h2>
+          <p class="text-sm text-slate-600">Capacitaciones, alertas y novedades de conservación.</p>
+        </header>
+
+        <div id="grid-notis" class="grid gap-3 sm:grid-cols-2">
+          <!-- notificaciones renderizadas por JS -->
+        </div>
+
+        <!-- Skeleton loader -->
+        <div id="skeleton-notis" class="grid gap-3 sm:grid-cols-2">
+          <div class="h-20 rounded bg-slate-200 animate-pulse"></div>
+          <div class="h-20 rounded bg-slate-200 animate-pulse"></div>
+        </div>
+      </section>
+
+      <!-- Plantillas (para app.js) -->
+      <template id="tpl-caso-row">
+        <tr class="border-t fade-in">
+          <td class="p-3 data-fecha"></td>
+          <td class="p-3 data-especie"></td>
+          <td class="p-3 data-ubi"></td>
+          <td class="p-3">
+            <span class="inline-flex items-center gap-2 px-2 py-1 rounded data-pill">
+              <span class="text-xs">●</span>
+              <span class="data-estado"></span>
+            </span>
+          </td>
+        </tr>
+      </template>
+
+      <template id="tpl-especie-card">
+        <article class="bg-white rounded-2xl shadow border border-slate-200 overflow-hidden card-hover fade-in">
+          <figure class="aspect-[16/9] bg-slate-100 grid place-items-center text-slate-400">
+            <img class="h-full w-full object-cover data-img" alt="" loading="lazy" />
+          </figure>
+          <div class="p-4">
+            <h3 class="font-semibold data-nombre"></h3>
+            <p class="text-sm text-slate-600 mt-1 data-desc"></p>
+            <ul class="text-xs text-slate-500 mt-2 list-disc list-inside data-tips"></ul>
+          </div>
+        </article>
+      </template>
+
+      <template id="tpl-noti-card">
+        <article class="bg-white rounded-2xl shadow border border-slate-200 p-4 card-hover fade-in">
+          <h3 class="text-sm font-medium data-titulo"></h3>
+          <p class="text-sm text-slate-600 data-detalle"></p>
+        </article>
+      </template>
+
+      <!-- Fallback sin JS -->
+      <noscript>
+        <div class="p-4 bg-amber-50 border border-amber-200 rounded text-amber-800">
+          Esta aplicación requiere JavaScript para mostrar el contenido dinámico (casos, fichas y notificaciones).
+        </div>
+      </noscript>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500">
+        © 2025 Rescate Fauna Campus — Demo visual
+      </div>
+    </footer>
+  </div>
+  
+
+  <!-- Alpine (estado ligero de UI) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- JS del proyecto -->
+  <script src="./js/app.js" defer></script>
+  <script src="./js/geo.js" defer></script>
+</body>
+</html>
