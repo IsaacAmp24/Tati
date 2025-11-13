@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
+  <!-- Forzamos solo modo claro para evitar inputs negros -->
+  <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#047857" />
   <title>Rescate Fauna Campus — Demo Visual</title>
 
@@ -16,7 +17,7 @@
   <meta name="robots" content="noindex, nofollow" />
 
   <!-- Favicon -->
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/icons/icon.png" type="image/svg+xml" />
 
   <!-- Tailwind CDN (prototipo, sin build). Estilos propios aparte. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,10 +36,10 @@
     <header class="bg-emerald-700 text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         <h1 class="text-base sm:text-lg font-semibold flex items-center gap-2">
-          <span aria-hidden="true">🦉</span>
+          <img src="./assets/icons/icon.png" alt="" aria-hidden="true" class="h-6 w-6" />
           <span>Rescate Fauna Campus</span>
         </h1>
-        <span class="text-xs sm:text-sm text-emerald-100">Demo visual — sin backend</span>
+        <span class="text-xs sm:text-sm text-emerald-100"></span>
       </div>
     </header>
 
@@ -137,10 +138,10 @@
               <p class="text-xs text-slate-500">Especie (si la conoces), estado, punto de referencia.</p>
 
               <textarea id="desc" name="desc" rows="5" required maxlength="500"
-                        class="mt-1 w-full rounded-md border focus:ring-2
-                               bg-white text-slate-900 border-slate-300
-                               focus:border-emerald-600 focus:ring-emerald-600
-                               dark:bg-slate-900 dark:text-slate-100 dark:border-slate-600"
+                        class="mt-1 w-full rounded-md border border-slate-300 bg-white
+                               text-slate-800 placeholder-slate-400
+                               focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600
+                               transition-shadow shadow-sm"
                         placeholder="Ej.: Zarigüeya cerca de Puerta 3, parece desorientada."></textarea>
 
               <p id="desc-help" class="mt-1 text-xs text-slate-500">Máx. 500 caracteres. Evita acercarte.</p>
@@ -157,7 +158,7 @@
                                 file:mr-4 file:rounded-md file:border-0
                                 file:bg-emerald-50 file:px-3 file:py-2 file:text-emerald-700
                                 hover:file:bg-emerald-100
-                                bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100" />
+                                bg-white text-slate-900" />
                 </div>
                 <p id="file-name" class="mt-1 text-xs text-slate-500 truncate">Ningún archivo seleccionado</p>
               </div>
@@ -169,7 +170,7 @@
                   <button id="btn-gps" type="button"
                           class="px-3 py-2 rounded-md bg-slate-100 hover:bg-slate-200
                                  border border-slate-300 text-sm">
-                    Usar GPS (demo)
+                    Usar GPS
                   </button>
 
                   <span id="gps-status" class="text-xs text-slate-500">Ubicación no capturada.</span>
@@ -188,7 +189,7 @@
                       class="px-4 py-2 rounded-md bg-emerald-700 text-white
                              hover:bg-emerald-800 focus:outline-none
                              focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
-                Enviar reporte (demo)
+                Enviar reporte
               </button>
               <span class="text-xs text-slate-500">
                 No se envía a servidor. Solo muestra confirmación y abre conexión.
@@ -266,107 +267,116 @@
         </div>
       </section>
 
-     <!-- 3) Registro de casos -->
-<section id="panel-registro"
-         role="tabpanel" aria-labelledby="tabbtn-registro"
-         x-show="tab==='registro'" x-transition
-         class="space-y-4">
-  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <h2 class="text-xl font-semibold">Registro de casos</h2>
-      <p class="text-sm text-slate-600">Historial con estados de atención y rescate.</p>
-    </div>
-    <p id="cases-summary" class="text-xs text-slate-500" aria-live="polite"></p>
-  </header>
+      <!-- 3) Registro de casos -->
+      <section id="panel-registro"
+               role="tabpanel" aria-labelledby="tabbtn-registro"
+               x-show="tab==='registro'" x-transition
+               class="space-y-4">
+        <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-xl font-semibold">Registro de casos</h2>
+            <p class="text-sm text-slate-600">Historial con estados de atención y rescate.</p>
+          </div>
+          <p id="cases-summary" class="text-xs text-slate-500" aria-live="polite"></p>
+        </header>
 
-  <!-- Controles -->
-  <div class="bg-white rounded-2xl shadow border border-slate-200 p-4">
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div>
-        <label for="search" class="block text-xs font-medium text-slate-600">Buscar</label>
-        <input id="search" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-               placeholder="Especie o ubicación…">
-      </div>
+        <!-- Controles -->
+        <div class="bg-white rounded-2xl shadow border border-slate-200 p-4">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="search" class="block text-xs font-medium text-slate-600">Buscar</label>
+              <input id="search"
+                     class="mt-1 w-full rounded-md border border-slate-300 bg-white
+                            text-slate-800 placeholder-slate-400 px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"
+                     placeholder="Especie o ubicación…">
+            </div>
 
-      <div>
-        <label for="f-estado" class="block text-xs font-medium text-slate-600">Estado</label>
-        <select id="f-estado" class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
-          <option value="">Todos</option>
-          <option>En atención</option>
-          <option>Rescatado</option>
-          <option>Liberado</option>
-        </select>
-      </div>
+            <div>
+              <label for="f-estado" class="block text-xs font-medium text-slate-600">Estado</label>
+              <select id="f-estado"
+                      class="mt-1 w-full rounded-md border border-slate-300 bg-white
+                             text-slate-800 px-3 py-2 text-sm
+                             focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                <option value="">Todos</option>
+                <option>En atención</option>
+                <option>Rescatado</option>
+                <option>Liberado</option>
+              </select>
+            </div>
 
-      <div>
-        <label class="block text-xs font-medium text-slate-600">Desde (fecha)</label>
-        <input id="f-desde" type="date"
-               class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
-      </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600">Desde (fecha)</label>
+              <input id="f-desde" type="date"
+                     class="mt-1 w-full rounded-md border border-slate-300 bg-white
+                            text-slate-800 px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+            </div>
 
-      <div>
-        <label class="block text-xs font-medium text-slate-600">Hasta (fecha)</label>
-        <input id="f-hasta" type="date"
-               class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
-      </div>
-    </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600">Hasta (fecha)</label>
+              <input id="f-hasta" type="date"
+                     class="mt-1 w-full rounded-md border border-slate-300 bg-white
+                            text-slate-800 px-3 py-2 text-sm
+                            focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+            </div>
+          </div>
 
-    <div class="mt-3 flex flex-wrap items-center gap-2">
-      <button id="sort-fecha"
-              class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
-        Ordenar por fecha ↓
-      </button>
-      <button id="clear-filtros"
-              class="px-3 py-2 rounded-md bg-emerald-700 text-white text-sm hover:bg-emerald-800">
-        Limpiar filtros
-      </button>
-    </div>
-  </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button id="sort-fecha"
+                    class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+              Ordenar por fecha ↓
+            </button>
+            <button id="clear-filtros"
+                    class="px-3 py-2 rounded-md bg-emerald-700 text-white text-sm hover:bg-emerald-800">
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
 
-  <!-- Tabla -->
-  <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-x-auto">
-    <table class="min-w-full text-sm">
-      <caption class="sr-only">Casos reportados</caption>
-      <thead class="bg-slate-100 text-slate-700">
-        <tr>
-          <th scope="col" class="text-left p-3 font-medium">Fecha</th>
-          <th scope="col" class="text-left p-3 font-medium">Especie</th>
-          <th scope="col" class="text-left p-3 font-medium">Ubicación</th>
-          <th scope="col" class="text-left p-3 font-medium">Estado</th>
-        </tr>
-      </thead>
-      <tbody id="tbl-casos">
-        <!-- filas renderizadas por JS -->
-      </tbody>
-    </table>
+        <!-- Tabla -->
+        <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <caption class="sr-only">Casos reportados</caption>
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th scope="col" class="text-left p-3 font-medium">Fecha</th>
+                <th scope="col" class="text-left p-3 font-medium">Especie</th>
+                <th scope="col" class="text-left p-3 font-medium">Ubicación</th>
+                <th scope="col" class="text-left p-3 font-medium">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-casos">
+              <!-- filas renderizadas por JS -->
+            </tbody>
+          </table>
 
-    <!-- Empty state -->
-    <div id="cases-empty" class="hidden p-6 text-center text-slate-500 text-sm">
-      No hay resultados con los filtros aplicados.
-    </div>
-  </div>
+          <!-- Empty state -->
+          <div id="cases-empty" class="hidden p-6 text-center text-slate-500 text-sm">
+            No hay resultados con los filtros aplicados.
+          </div>
+        </div>
 
-  <!-- Skeleton loader (responsive) -->
-  <div id="skeleton-casos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
-    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
-    <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
-  </div>
+        <!-- Skeleton loader (responsive) -->
+        <div id="skeleton-casos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+          <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+          <div class="h-16 rounded bg-slate-200 animate-pulse"></div>
+        </div>
 
-  <!-- Paginación -->
-  <div class="flex items-center justify-between gap-3">
-    <p id="page-info" class="text-xs text-slate-500"></p>
-    <div class="flex items-center gap-2">
-      <button id="page-prev" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
-        Anterior
-      </button>
-      <button id="page-next" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
-        Siguiente
-      </button>
-    </div>
-  </div>
-</section>
-
+        <!-- Paginación -->
+        <div class="flex items-center justify-between gap-3">
+          <p id="page-info" class="text-xs text-slate-500"></p>
+          <div class="flex items-center gap-2">
+            <button id="page-prev" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+              Anterior
+            </button>
+            <button id="page-next" class="px-3 py-2 rounded-md border border-slate-300 text-sm bg-white hover:bg-slate-50">
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- 4) Sección educativa -->
       <section id="panel-educacion"
@@ -431,10 +441,64 @@
           <figure class="aspect-[16/9] bg-slate-100 grid place-items-center text-slate-400">
             <img class="h-full w-full object-cover data-img" alt="" loading="lazy" />
           </figure>
-          <div class="p-4">
-            <h3 class="font-semibold data-nombre"></h3>
-            <p class="text-sm text-slate-600 mt-1 data-desc"></p>
-            <ul class="text-xs text-slate-500 mt-2 list-disc list-inside data-tips"></ul>
+
+          <div class="p-4 space-y-3">
+            <!-- Título + badge de riesgo -->
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-semibold data-nombre"></h3>
+              <span class="text-xs px-2 py-1 rounded-full font-medium data-riesgo-badge"></span>
+            </div>
+
+            <!-- Descripción corta -->
+            <p class="text-sm text-slate-600 data-desc"></p>
+
+            <!-- Metadatos: horario + hábitat -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="flex items-start gap-2">
+                <span class="mt-0.5">🕒</span>
+                <div>
+                  <dt class="font-medium text-slate-700">Horario</dt>
+                  <dd class="text-slate-600 data-horario"></dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="mt-0.5">🌿</span>
+                <div>
+                  <dt class="font-medium text-slate-700">Hábitat</dt>
+                  <dd class="text-slate-600 data-habitat"></dd>
+                </div>
+              </div>
+            </dl>
+
+            <!-- Tips rápidos -->
+            <div>
+              <h4 class="text-xs font-medium text-slate-700">Consejos rápidos</h4>
+              <ul class="text-xs text-slate-600 mt-1 list-disc list-inside data-tips"></ul>
+            </div>
+
+            <!-- Bloques de “Primeros auxilios” y “Manejo” -->
+            <details class="group rounded-lg border border-slate-200">
+              <summary class="cursor-pointer select-none px-3 py-2 text-sm font-medium flex items-center justify-between">
+                Protocolo en detalle
+                <span class="text-slate-400 group-open:rotate-180 transition">⌄</span>
+              </summary>
+              <div class="px-3 pb-3 space-y-3 text-sm">
+                <div>
+                  <h5 class="font-medium text-slate-700">Primeros auxilios</h5>
+                  <ul class="text-xs text-slate-600 mt-1 list-disc list-inside data-pa"></ul>
+                </div>
+                <div>
+                  <h5 class="font-medium text-slate-700">Manejo</h5>
+                  <ul class="text-xs text-slate-600 mt-1 list-disc list-inside data-manejo"></ul>
+                </div>
+              </div>
+            </details>
+
+            <!-- Contacto -->
+            <p class="text-xs text-slate-500">
+              <span class="font-medium text-slate-700">Contacto:</span>
+              <span class="data-contacto"></span>
+            </p>
           </div>
         </article>
       </template>
@@ -457,7 +521,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500">
-        © 2025 Rescate Fauna Campus — Demo visual
+        © 2025 Rescate Fauna Campus
       </div>
     </footer>
   </div>

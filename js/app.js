@@ -198,7 +198,7 @@
   //  B) OTRAS SECCIONES
   // =========================================================================
 
-  // Fichas educativas
+  // Fichas educativas (con riesgo, horario, hábitat, primeros auxilios, manejo, contacto)
   async function renderSpecies() {
     const section = byId('panel-educacion') || document;
     const grid    = byId('grid-especies');
@@ -206,12 +206,23 @@
     const tpl     = byId('tpl-especie-card');
     if (!grid || !tpl) return;
 
+    // estilos para badge de riesgo
+    const RISK_STYLES = {
+      'Bajo':    'bg-emerald-100 text-emerald-800 border border-emerald-200',
+      'Medio':   'bg-amber-100 text-amber-800 border border-amber-200',
+      'Alto':    'bg-rose-100 text-rose-800 border border-rose-200',
+      'Crítico': 'bg-rose-200 text-rose-900 border border-rose-300'
+    };
+
     try {
       if (skel) skel.style.display = '';
       const data = await safeFetchJSON('./data/species.json');
       grid.innerHTML = '';
+
       data.forEach(sp => {
         const card = tpl.content.firstElementChild.cloneNode(true);
+
+        // Imagen
         const img = qs('.data-img', card);
         if (img) {
           img.src = sp.img || 'https://placehold.co/600x338';
@@ -219,8 +230,25 @@
           img.loading = 'lazy';
           img.addEventListener('error', () => { img.src = 'https://placehold.co/600x338'; });
         }
+
+        // Nombre & descripción
         qs('.data-nombre', card).textContent = sp.nombre || '';
         qs('.data-desc', card).textContent   = sp.descripcion || '';
+
+        // Badge de riesgo
+        const badge = qs('.data-riesgo-badge', card);
+        const riskLabel = sp.riesgo || '—';
+        badge.textContent = `Riesgo: ${riskLabel}`;
+        badge.className = [
+          'text-xs px-2 py-1 rounded-full font-medium data-riesgo-badge',
+          RISK_STYLES[riskLabel] || 'bg-slate-100 text-slate-700 border border-slate-200'
+        ].join(' ');
+
+        // Horario & hábitat
+        qs('.data-horario', card).textContent = sp.horario || '—';
+        qs('.data-habitat', card).textContent = sp.habitat || '—';
+
+        // Tips rápidos
         const ulTips = qs('.data-tips', card);
         ulTips.innerHTML = '';
         (sp.tips || []).forEach(t => {
@@ -228,6 +256,28 @@
           li.textContent = t;
           ulTips.appendChild(li);
         });
+
+        // Primeros auxilios
+        const ulPA = qs('.data-pa', card);
+        ulPA.innerHTML = '';
+        (sp.primerosAuxilios || sp.primeros_auxilios || []).forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ulPA.appendChild(li);
+        });
+
+        // Manejo
+        const ulMan = qs('.data-manejo', card);
+        ulMan.innerHTML = '';
+        (sp.manejo || []).forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ulMan.appendChild(li);
+        });
+
+        // Contacto
+        qs('.data-contacto', card).textContent = sp.contacto || 'Equipo Ambiental del Campus';
+
         card.classList.add('fade-in');
         grid.appendChild(card);
       });

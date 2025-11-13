@@ -1,37 +1,13 @@
 [
-  {
-    "id": 1,
-    "nombre": "Zarigüeya común (Didelphis marsupialis)",
-    "descripcion": "Marsupial nocturno, inofensivo y benéfico; controla plagas.",
-    "img": "./assets/img/zarigueya.jpg",
-    "tips": [
-      "No la persigas ni intentes capturarla.",
-      "Evita alimentarla.",
-      "Si está herida, reporta al equipo ambiental."
-    ],
-    "riesgo": "Bajo",
-    "horario": "Nocturno",
-    "habitat": "Jardines, árboles y áreas con residuos orgánicos",
-    "primerosAuxilios": [
-      "No manipular sin guantes gruesos.",
-      "Mantener a personas y mascotas alejadas.",
-      "Si hay sangrado, no aplicar sustancias; reportar."
-    ],
-    "manejo": [
-      "NO darle leche ni comida humana.",
-      "SÍ permitirle retirarse si no hay lesión."
-    ],
-    "contacto": "Equipo Ambiental del Campus"
-  },
-  {
+    {
     "id": 2,
-    "nombre": "Ave urbana (tordo/mirlo)",
-    "descripcion": "Aves comunes en jardines; a veces chocan con ventanas.",
-    "img": "./assets/img/ave_urbana.jpg",
+    "nombre": "Tucán",
+    "descripcion": "Ave frugívora de gran pico. Puede aturdirse por choques con ventanas o estructuras.",
+    "img": "./assets/img/tucan.jpg",
     "tips": [
-      "Colócala en una caja ventilada y oscura si está aturdida.",
-      "No la alimentes sin orientación.",
-      "Evita el contacto directo prolongado."
+      "Si está aturdido, colocarlo en caja ventilada y oscura.",
+      "No alimentarlo ni hidratarlo sin indicación técnica.",
+      "Evitar el contacto prolongado y el ruido."
     ],
     "riesgo": "Bajo",
     "horario": "Diurno",
@@ -49,225 +25,192 @@
   },
   {
     "id": 3,
-    "nombre": "Gecko o lagartija pequeña",
-    "descripcion": "Reptil inofensivo que ayuda a controlar insectos.",
-    "img": "./assets/img/gecko.webp",
+    "nombre": "Mono Pichico",
+    "descripcion": "Pequeño primate (tamarín) diurno y arbóreo, social y curioso. Puede acercarse a zonas con comida.",
+    "img": "./assets/img/mono-pichico.webp",
     "tips": [
-      "Mantén distancia; no intentes capturarlo.",
-      "Reporta solo si está lesionado o atrapado."
-    ],
-    "riesgo": "Bajo",
-    "horario": "Nocturno/Crepuscular",
-    "habitat": "Muros exteriores, zonas cálidas",
-    "primerosAuxilios": [
-      "Si está atrapado, no halar la cola.",
-      "Liberar suavemente si es seguro.",
-      "Si hay herida abierta, contactar."
-    ],
-    "manejo": [
-      "NO usar pegamentos o trampas.",
-      "SÍ abrir una ruta de salida segura."
-    ],
-    "contacto": "Equipo Ambiental del Campus"
-  },
-  {
-    "id": 4,
-    "nombre": "Lechuza",
-    "descripcion": "Rapaz nocturna; sensible al estrés por manipulación.",
-    "img": "./assets/img/lechuza.jpg",
-    "tips": [
-      "No alumbrar directamente con linterna.",
-      "Evitar ruidos y aglomeración de personas."
-    ],
-    "riesgo": "Medio",
-    "horario": "Nocturno",
-    "habitat": "Árboles altos, estructuras elevadas",
-    "primerosAuxilios": [
-      "Si no puede volar, cubrir con toalla y colocar en caja ventilada.",
-      "No manipular picos o garras sin protección.",
-      "Comunicar de inmediato."
-    ],
-    "manejo": [
-      "NO intentar alimentarla.",
-      "SÍ reducir estímulos y llamar a especialistas."
-    ],
-    "contacto": "Rescate Externo"
-  },
-  {
-    "id": 5,
-    "nombre": "Gavilán",
-    "descripcion": "Rapaz diurna, suele posarse en copas de árboles.",
-    "img": "./assets/img/gavilan.jpg",
-    "tips": [
-      "Observar a distancia.",
-      "No lanzar objetos ni intentar ahuyentarlo."
+      "Mantén distancia; no intentes tocarlo ni alimentarlo.",
+      "Asegura residuos y evita dejar comida expuesta.",
+      "Reporta solo si está lesionado, atrapado o una cría está sola por largo tiempo."
     ],
     "riesgo": "Medio",
     "horario": "Diurno",
-    "habitat": "Árboles altos y áreas abiertas",
+    "habitat": "Árboles, bordes de áreas verdes y campus arbolados",
     "primerosAuxilios": [
-      "Si hay lesión visible, no intentar inmovilizar sin capacitación.",
-      "Reportar inmediatamente para traslado."
+      "No manipular: riesgo de mordida y zoonosis.",
+      "Si es una cría caída, observar a distancia por 30–60 min (los padres suelen volver).",
+      "En lesión evidente, contactar inmediatamente."
     ],
     "manejo": [
-      "NO acercarse a nidos.",
-      "SÍ informar ubicación precisa."
+      "NO perseguir ni acorralar.",
+      "SÍ despejar el área y esperar a personal especializado."
+    ],
+    "contacto": "Equipo Ambiental del Campus / Autoridad de Fauna"
+  },
+  {
+    "id": 4,
+    "nombre": "Caimán",
+    "descripcion": "Crocodiliano asociado a cuerpos de agua. Potencialmente peligroso por mordida y fuerza.",
+    "img": "./assets/img/caiman.webp",
+    "tips": [
+      "Aléjate (mínimo 10 m) y mantén a terceros fuera del área.",
+      "No intentes ahuyentarlo, capturarlo ni alimentarlo.",
+      "Reporta de inmediato ubicación precisa."
+    ],
+    "riesgo": "Alto",
+    "horario": "Mayormente crepuscular/nocturno (asoleo diurno)",
+    "habitat": "Lagunetas, canales y orillas inundables",
+    "primerosAuxilios": [
+      "En incidente, no intentar extracción ni torniquetes improvisados.",
+      "Llamar emergencias; controlar hemorragias con presión si es seguro.",
+      "Traslado médico urgente."
+    ],
+    "manejo": [
+      "NO aproximarse ni bloquear su ruta al agua.",
+      "SÍ acordonar el área y esperar a especialistas."
+    ],
+    "contacto": "Seguridad / Rescate Externo especializado"
+  },
+  {
+    "id": 5,
+    "nombre": "Ranitomeya reticulata",
+    "descripcion": "Rana dardo venenosa de pequeño tamaño. Para humanos el riesgo es bajo al tacto casual, pero el animal es muy sensible al estrés y a químicos.",
+    "img": "./assets/img/ranitomeya.jpg",
+    "tips": [
+      "No tocarla con las manos; evitar cremas/repelentes cerca.",
+      "Mantener humedad ambiental; no usar cloro o jabones en contacto.",
+      "Reportar si está dentro de edificios."
+    ],
+    "riesgo": "Bajo (para humanos) / Alto (para el animal por manipulación)",
+    "horario": "Diurno",
+    "habitat": "Hojarasca húmeda, bromelias y sotobosque",
+    "primerosAuxilios": [
+      "Si ingresó a un aula, usar recipiente plástico limpio y ligeramente húmedo para guiarla (sin tocarla).",
+      "Liberar cerca de vegetación húmeda a baja altura.",
+      "Si hay herida visible, contactar al equipo."
+    ],
+    "manejo": [
+      "NO usar redes secas ni agarrarla por las extremidades.",
+      "SÍ reducir estímulos y mantener humedad hasta liberación."
     ],
     "contacto": "Equipo Ambiental del Campus"
   },
   {
     "id": 6,
-    "nombre": "Picaflor",
-    "descripcion": "Ave pequeña de alto metabolismo; se agota con facilidad.",
-    "img": "./assets/img/picaflor.jpg",
+    "nombre": "Ranitomeya ventrimaculata",
+    "descripcion": "Rana dardo venenosa pequeña, activa de día. Muy vulnerable a la desecación y al manejo brusco.",
+    "img": "./assets/img/ranitomeya-2.jpg",
     "tips": [
-      "Si está en el suelo, colocar en caja ventilada y tranquila.",
-      "No forzar vuelo ni dar agua."
+      "No manipular con las manos; evitar superficies calientes/seca.",
+      "Si está en interiores, contener con vaso/recipiente húmedo y liberar en zona verde.",
+      "No aplicar sustancias ni aerosoles."
     ],
-    "riesgo": "Medio",
+    "riesgo": "Bajo (para humanos) / Alto (para el animal por desecación/estrés)",
     "horario": "Diurno",
-    "habitat": "Jardines con flores y arbustos",
+    "habitat": "Sotobosque húmedo, bromelias y hojarasca",
     "primerosAuxilios": [
-      "Oscuridad y reposo 30–60 min.",
-      "Si no mejora, contactar."
+      "Mantener en sombra y humedad controlada hasta liberación.",
+      "No forzar manejo; llamar si hay lesión."
     ],
     "manejo": [
-      "NO ofrecer azúcar sin indicación.",
-      "SÍ reducir estímulos."
+      "NO sujetar por las patas ni comprimir el cuerpo.",
+      "SÍ usar recipientes limpios y ligeramente húmedos."
     ],
-    "contacto": "Voluntariado de Fauna"
+    "contacto": "Equipo Ambiental del Campus"
   },
   {
     "id": 7,
-    "nombre": "Murciélago insectívoro",
-    "descripcion": "Controlador natural de insectos; activo de noche.",
-    "img": "./assets/img/murcielago.jpg",
+    "nombre": "Shushupe (Lachesis muta)",
+    "descripcion": "Serpiente altamente venenosa (bushmaster). Muy peligrosa; no aproximarse.",
+    "img": "./assets/img/shushupe.png",
     "tips": [
-      "No tocar con manos desnudas.",
-      "Guiar hacia salida abriendo ventanas."
+      "Retírate al menos 5–10 m y alerta a otros.",
+      "No intentar capturar, mover ni matar.",
+      "Reporta ubicación exacta y permanece a distancia."
     ],
-    "riesgo": "Medio",
-    "horario": "Nocturno",
-    "habitat": "Áticos, techos, huecos en muros",
+    "riesgo": "Crítico",
+    "horario": "Principalmente nocturno",
+    "habitat": "Zonas de vegetación densa, bordes de bosque y taludes",
     "primerosAuxilios": [
-      "Con toalla, colocarlo en caja con orificios si está en suelo.",
-      "No manipular en exceso.",
-      "Contactar para evaluación."
+      "En mordedura: mantener calma, inmovilizar extremidad, retirar anillos/relojes.",
+      "No succionar, no cortar, no aplicar hielo ni torniquetes.",
+      "Traslado hospitalario inmediato (antiveneno)."
     ],
     "manejo": [
-      "NO intentar alimentarlo.",
-      "SÍ usar guantes si es imprescindible."
+      "NO intentar manipular con herramientas improvisadas.",
+      "SÍ acordonar el área y esperar personal especializado."
     ],
-    "contacto": "Seguridad / Equipo Ambiental"
+    "contacto": "Seguridad / Autoridad de Fauna / Rescate Externo"
   },
   {
     "id": 8,
-    "nombre": "Zorro costeño",
-    "descripcion": "Mamífero oportunista; evita conflictos si no se le acosa.",
-    "img": "./assets/img/zorro.jpg",
+    "nombre": "Sapo hualo",
+    "descripcion": "Anuro grande y terrestre. Inofensivo; puede secretar sustancias cutáneas irritantes si se manipula.",
+    "img": "./assets/img/sapo-hualo.webp",
     "tips": [
-      "No acercarse ni intentar ahuyentar.",
-      "Mantener basura cerrada."
+      "No tocar con manos desnudas; lavarse bien si hubo contacto.",
+      "Permitir que se desplace hacia zonas húmedas.",
+      "No usar sal ni sustancias para ahuyentarlo."
     ],
-    "riesgo": "Alto",
-    "horario": "Crepuscular/Nocturno",
-    "habitat": "Bordes de campus, áreas abiertas",
+    "riesgo": "Bajo",
+    "horario": "Nocturno",
+    "habitat": "Jardines, charcos, bordes de cuerpos de agua",
     "primerosAuxilios": [
-      "En caso de lesión, no intentar captura.",
-      "Reportar ubicación precisa."
+      "Si secreciones entran en ojos o boca: enjuagar con agua limpia por 10–15 min.",
+      "Observar; contactar si hay irritación persistente."
     ],
     "manejo": [
-      "NO perseguir.",
-      "SÍ mantener distancia y rutas libres."
+      "NO lanzar agua caliente ni químicos.",
+      "SÍ abrir una ruta de salida hacia vegetación húmeda."
     ],
-    "contacto": "Seguridad / Rescate Externo"
+    "contacto": "Equipo Ambiental del Campus"
   },
   {
     "id": 9,
-    "nombre": "Garza",
-    "descripcion": "Ave acuática; suele forrajear en lagunas artificiales.",
-    "img": "./assets/img/garza.jpg",
+    "nombre": "Paucar (Oropéndola/Cacique)",
+    "descripcion": "Ave social de plumaje oscuro con amarillo; construye nidos colgantes en árboles altos. Vocal y muy visible en campus arbolados.",
+    "img": "./assets/img/paucar.webp",
     "tips": [
-      "No usar drones cerca.",
-      "Evitar acercamiento brusco."
+      "No acercarse a nidos colgantes ni manipular ramas.",
+      "Evitar ruidos o drones cerca de colonias.",
+      "Si hay colisión con vidrio, seguir protocolo de caja oscura."
     ],
     "riesgo": "Bajo",
     "horario": "Diurno",
-    "habitat": "Cuerpos de agua y orillas",
+    "habitat": "Árboles altos, arboledas y áreas verdes abiertas",
     "primerosAuxilios": [
-      "Si está enredada, no cortar sin técnica.",
-      "Reportar para asistencia."
+      "Aturdimiento por choque: caja ventilada y oscura 30–60 min.",
+      "Si no mejora o hay fractura visible, contactar al equipo."
     ],
     "manejo": [
-      "NO intentar sujetarla por el cuello.",
-      "SÍ mantener a público alejado."
+      "NO intentar alimentar ni hidratar a la fuerza.",
+      "SÍ mantener distancia y controlar curiosos/mascotas."
     ],
     "contacto": "Equipo Ambiental del Campus"
   },
+
   {
-    "id": 10,
-    "nombre": "Iguana",
-    "descripcion": "Reptil diurno; necesita calor y tranquilidad.",
-    "img": "./assets/img/iguana.jpg",
+    "id": 1,
+    "nombre": "Zarigüeya común (Didelphis marsupialis)",
+    "descripcion": "Marsupial nocturno, inofensivo y beneficioso; controla insectos y pequeños vertebrados. Suele transitar por jardines y comederos de basura.",
+    "img": "./assets/img/zarigueya.jpg",
     "tips": [
-      "No halar cola ni extremidades.",
-      "Evitar cercar con personas."
-    ],
-    "riesgo": "Medio",
-    "horario": "Diurno",
-    "habitat": "Jardines cálidos, muros soleados",
-    "primerosAuxilios": [
-      "Si está atascada, esperar personal capacitado.",
-      "No aplicar agua fría."
-    ],
-    "manejo": [
-      "NO manipular sin necesidad.",
-      "SÍ retirar curiosos."
-    ],
-    "contacto": "Equipo Ambiental del Campus"
-  },
-  {
-    "id": 11,
-    "nombre": "Tortuga acuática",
-    "descripcion": "Reptil acuático; puede salir a tomar sol.",
-    "img": "./assets/img/tortuga.jpg",
-    "tips": [
-      "No regresarla de golpe al agua si está exhausta.",
-      "Permitirle volver sola si está sana."
+      "No la persigas ni intentes capturarla.",
+      "Evita alimentarla y mantén los residuos cerrados.",
+      "Si está herida o atrapada, reporta al equipo ambiental."
     ],
     "riesgo": "Bajo",
-    "horario": "Diurno",
-    "habitat": "Lagunas y orillas",
-    "primerosAuxilios": [
-      "Si hay herida en caparazón, no pegar.",
-      "Contactar especialistas."
-    ],
-    "manejo": [
-      "NO cargarla por patas.",
-      "SÍ sostener por caparazón si es necesario."
-    ],
-    "contacto": "Voluntariado de Fauna"
-  },
-  {
-    "id": 12,
-    "nombre": "Comadreja",
-    "descripcion": "Pequeño carnívoro; curioso pero esquivo.",
-    "img": "./assets/img/comadreja.jpg",
-    "tips": [
-      "No perseguir ni acorralar.",
-      "Evitar basura accesible."
-    ],
-    "riesgo": "Medio",
     "horario": "Nocturno",
-    "habitat": "Áreas arboladas y rincones con refugio",
+    "habitat": "Jardines, árboles, zonas con residuos orgánicos",
     "primerosAuxilios": [
-      "Observar a distancia; si hay cojera, reportar.",
-      "No atrapar con redes caseras."
+      "No manipular sin guantes gruesos.",
+      "Mantener a personas y mascotas alejadas.",
+      "Si hay sangrado, no aplicar sustancias; reportar."
     ],
     "manejo": [
-      "NO intentar agarrarla.",
-      "SÍ informar ruta de escape."
+      "NO darle leche ni comida humana.",
+      "SÍ permitirle retirarse si no hay lesión."
     ],
-    "contacto": "Seguridad"
+    "contacto": "Equipo Ambiental del Campus"
   }
 ]
